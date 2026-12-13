@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Juice n' Roll pairs a Filipino-inspired fusion juice with a savory finger-food roll on top of your cup. Order online for delivery in Manila.">
+  <meta name="theme-color" content="#f4511e">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <title>Juice n' Roll – Juice with a roll on top</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="images/JnRLogo.png">
+</head>
+
+<body>
+  <header class="top">
+    <a href="#home"><img class="logo" src="images/JnRLogo.png" alt="Juice n' Roll home" width="52" height="52" decoding="async" fetchpriority="high"></a>
+    <nav class="links" id="links" aria-label="Main navigation">
+      <a href="#home" data-v="home">Home</a>
+      <a href="#order" data-v="order">Order</a>
+      <a href="#news" data-v="news">News &amp; updates</a>
+      <a href="#about" data-v="about">About</a>
+      <a href="#contact" data-v="contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="pill" id="settingsBtn" aria-label="Settings"><span class="ms" aria-hidden="true">settings</span> Settings</button>
+      <button type="button" class="pill solid" id="authBtn">Log in</button>
+      <button type="button" class="pill solid cartToggle" id="cartToggle" hidden><span class="ms" aria-hidden="true">shopping_bag</span> Order <span id="badge">0</span></button>
+    </div>
+  </header>
+
+  <!-- HOME / INTRO -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div class="reveal">
+        <span class="eyebrow"><span class="ms" aria-hidden="true">local_cafe</span> Juice + roll, one hand</span>
+        <h1>A cold juice with a savory roll on top.</h1>
+        <p class="lead">Juice n' Roll pairs a Filipino-inspired fusion juice with a small finger-food roll that sits
+          right on the cup. One hand holds your drink and your merienda, so it fits between classes.</p>
+        <a class="main btn" href="#order">Start your order</a>
+        <a class="ghost btn" href="#news">See what's new</a>
+      </div>
+      <div class="collage reveal">
+        <img src="images/complementary1.webp" alt="Juice n' Roll juice with a roll on top" decoding="async" fetchpriority="high">
+        <img src="images/longganisa.webp" alt="Juice n' Roll juice with a Longganisa roll on top" decoding="async" fetchpriority="high">
+        <img src="images/complementary3.webp" alt="Juice n' Roll juice with a savory roll on top" decoding="async">
+      </div>
+    </div>
+
+    <div class="two">
+      <article class="panel reveal">
+        <h2>Pick a juice</h2>
+        <ul class="chips">
+          <li><img src="images/icetea.webp" alt="" width="32" height="32" loading="lazy" decoding="async"> Apple Iced Tea</li>
+          <li><img src="images/cucumber.webp" alt="" width="32" height="32" loading="lazy" decoding="async"> Cucumber Iced Tea</li>
+          <li><img src="images/gulaman.webp" alt="" width="32" height="32" loading="lazy" decoding="async"> Gulaman</li>
+        </ul>
+        <p>Refreshing, not too sweet, and made for hot Philippine afternoons.</p>
+      </article>
+      <article class="panel reveal">
+        <h2>Pick a roll</h2>
+        <ul class="chips">
+          <li><img src="images/pastil.webp" alt="" width="32" height="32" loading="lazy" decoding="async"> Pastil</li>
+          <li><img src="images/longganisa.webp" alt="" width="32" height="32" loading="lazy" decoding="async"> Longganisa</li>
+          <li><img src="images/embutido.webp" alt="" width="32" height="32" loading="lazy" decoding="async"> Embutido</li>
+        </ul>
+        <p>Familiar flavors rolled into a bite-sized snack you can eat with one hand.</p>
+      </article>
+    </div>
+
+    <ol class="steps">
+      <li class="reveal"><b>Choose</b> a juice and a roll, or order either one alone.</li>
+      <li class="reveal"><b>We stack it.</b> The roll goes on top of your cup.</li>
+      <li class="reveal"><b>Grab and go.</b> We deliver it to your door.</li>
+    </ol>
+  </section>
+
+  <!-- ORDER / POS -->
+  <section class="view" id="v-order" hidden>
+    <div class="layout">
+      <main>
+        <nav class="tabs" id="tabs" aria-label="Menu categories"></nav>
+        <section class="grid" id="grid" aria-label="Menu items"></section>
+      </main>
+      <aside class="cart" id="cart" aria-label="Your order">
+        <h2>Your order <small id="modeLabel">Delivery</small></h2>
+        <ul id="items"></ul>
+        <div class="totals">
+          <p><span>Subtotal</span><b id="sub">₱0.00</b></p>
+          <p id="feeRow"><span>Delivery fee</span><b id="fee">₱0.00</b></p>
+          <p class="grand"><span>Total</span><b id="total">₱0.00</b></p>
+        </div>
+        <div class="row">
+          <button type="button" class="ghost" id="clear">Clear</button>
+          <button type="button" class="main" id="checkout">Checkout</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="view" id="v-news" hidden>
+    <div class="page">
+      <h1>News &amp; updates</h1>
+      <p class="lead">The latest three updates from Juice n' Roll.</p>
+      <div id="newsList"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="v-about" hidden>
+    <div class="page wide">
+      <h1>About Juice n' Roll</h1>
+      <p class="lead">Juice n' Roll is a juice with a roll on top. We pair a Filipino-inspired fusion juice with a small
+        finger-food roll that sits right on the cup, so one hand holds your drink and your merienda.</p>
+
+      <article class="panel team reveal">
+        <h2 class="why"><span class="ms" aria-hidden="true">star</span> Why Juice 'N Roll?</h2>
+      </article>
+
+      <div class="three">
+        <article class="panel reveal">
+          <h2><span class="ms" aria-hidden="true">lightbulb</span> Our idea</h2>
+          <p>A snack that fits a busy day. Grab it between classes, on the way home, or while you study. No plate, no
+            fork, no mess. With a student-friendly price and budget-friendly combos that fit a student's allowance.</p>
+        </article>
+        <article class="panel reveal">
+          <h2><span class="ms" aria-hidden="true">restaurant</span> Filipino flavors</h2>
+          <p>Apple Iced Tea, Cucumber Iced Tea and Gulaman juice, topped with a Pastil, Longganisa or Embutido roll.
+            Familiar tastes in a new, bite-sized form.</p>
+        </article>
+        <article class="panel reveal">
+          <h2><span class="ms" aria-hidden="true">delivery_dining</span> Easy ordering</h2>
+          <p>Order online, pay with GCash, MariBank or cash upon delivery, and we bring it to your designated location.
+          </p>
+        </article>
+
+        <article class="panel team reveal">
+          <h2><span class="ms" aria-hidden="true">groups</span> The Team Behind It</h2>
+          <p>We are a group of students from the Philippine Normal University - Manila, who
+            are passionate about food
+            and entrepreneurship. Our team is dedicated to providing delicious and convenient snacks for our customers,
+            while also supporting local businesses and promoting Filipino flavors.</p>
+          <ul class="members">
+            <li><small>Team Manager</small><b>Fatima Dwen Altura</b></li>
+            <li><small>Marketing Head</small><b>Lorvina J. Agudo</b></li>
+            <li><small>Finance Head</small><b>Angeli Managbanag</b></li>
+            <li><small>Operations Head</small><b>Annika Naomi Ramos</b></li>
+            <li><small>Lead Developer</small><b>Basti John S. Banlat</b></li>
+          </ul>
+        </article>
+
+        <article class="panel team reveal">
+          <h2><span class="ms" aria-hidden="true">reviews</span> Customer Reviews</h2>
+          <p>We value our customers' feedback and strive to provide the best possible
+            experience. Here are some of the reviews from our satisfied customers:</p>
+          <!-- The 3 latest positive 5-star reviews are filled in here by script.js -->
+          <ul class="reviews" id="reviewsList">
+            <li class="muted">Loading reviews…</li>
+          </ul>
+          <a class="ghost btn" href="#contact" id="reviewCta"><span class="ms" aria-hidden="true">star</span> Leave a review</a>
+        </article>
+
+      </div>
+
+      <a class="main btn" href="#order">Start your order</a>
+      <a class="ghost btn" href="#contact">Contact us</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view" id="v-contact" hidden>
+    <div class="page wide">
+      <h1>Contact us</h1>
+      <p class="lead">Questions about an order, or just want to say hi? Send us a message or reach us any of these ways.
+      </p>
+      <div class="contact">
+        <div class="info">
+          <article class="panel reveal">
+            <h2><span class="ms" aria-hidden="true">call</span> Mobile</h2>
+            <p>Message or call us at:</p>
+            <p class="center">+63 968 618 9582 | +63 960 291 7545<br>| +63 960 872 1546</p>
+          </article>
+          <article class="panel reveal">
+            <h2><span class="ms" aria-hidden="true">mail</span> Email</h2>
+            <p>Send an email to:</p>
+            <p class="center">sebreb17@gmail.com</p>
+          </article>
+          <article class="panel reveal">
+            <h2><span class="ms" aria-hidden="true">delivery_dining</span> Delivery area</h2>
+            <p>We deliver every order to addresses we can get into. Or we can meet you in these several places:</p>
+            <p class="addr">- Taft Ave, Ermita, Manila, 1000 Metro Manila</p>
+            <p class="addr">- PITX, Tambo, Parañaque, Metro Manila, Philippines</p>
+            <p class="addr">- HXRC+JP, Intramuros, Manila, 1002 Metro Manila</p>
+            <p>Just paste these addresses in your delivery address field when you order. We will meet you there!</p>
+          </article>
+          <article class="panel reveal">
+            <h2><span class="ms" aria-hidden="true">schedule</span> Hours</h2>
+            <p class="center">We are open for orders and deliveries from:</p>
+            <p class="center">Mon to Sat, 10 AM to 7 PM.</p>
+          </article>
+        </div>
+
+        <form class="panel cform reveal" id="contactForm">
+          <h2>Message us or leave a review</h2>
+
+          <!-- 1) What do they want to do? -->
+          <fieldset class="kind">
+            <legend>What would you like to do?</legend>
+            <label class="kopt"><input class="vh" type="radio" name="kind" value="message" checked><span><span class="ms" aria-hidden="true">support_agent</span> I need
+                help</span></label>
+            <label class="kopt"><input class="vh" type="radio" name="kind" value="review"><span><span class="ms" aria-hidden="true">star</span> Leave a
+                review</span></label>
+          </fieldset>
+
+          <!-- 2) Star rating: only shown (and required) for reviews -->
+          <fieldset class="stars" id="starsBox" hidden disabled>
+            <legend>Your rating</legend>
+            <div class="starrow">
+              <input class="vh" type="radio" name="rating" id="st5" value="5" aria-label="5 stars" required><label
+                for="st5" title="5 stars">★</label>
+              <input class="vh" type="radio" name="rating" id="st4" value="4" aria-label="4 stars" required><label
+                for="st4" title="4 stars">★</label>
+              <input class="vh" type="radio" name="rating" id="st3" value="3" aria-label="3 stars" required><label
+                for="st3" title="3 stars">★</label>
+              <input class="vh" type="radio" name="rating" id="st2" value="2" aria-label="2 stars" required><label
+                for="st2" title="2 stars">★</label>
+              <input class="vh" type="radio" name="rating" id="st1" value="1" aria-label="1 star" required><label
+                for="st1" title="1 star">★</label>
+            </div>
+          </fieldset>
+
+          <label>Your name<input name="from_name" required maxlength="100" autocomplete="name"></label>
+          <label>Email or mobile number<input name="from_contact" required maxlength="120" autocomplete="email"
+              placeholder="So we can reply to you"></label>
+          <label><span id="msgLabel">Message</span><textarea name="from_message" rows="5" required minlength="5"
+              maxlength="900" placeholder="How can we help you?"></textarea></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="main close" type="submit" id="contactBtn">Send message</button>
+          <p id="contactMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <div class="modal" id="settings" role="dialog" aria-modal="true" aria-label="Settings" hidden>
+    <div class="sheet">
+      <h2>Settings</h2>
+      <label class="opt"><input type="checkbox" id="darkToggle"> Dark mode</label>
+      <label class="opt"><input type="checkbox" id="bigToggle"> Larger text</label>
+      <button type="button" class="main close" data-close>Done</button>
+    </div>
+  </div>
+
+  <!-- AUTH -->
+  <div class="modal" id="auth" role="dialog" aria-modal="true" aria-label="Account" hidden>
+    <div class="sheet" id="authSheet"></div>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Checkout" hidden>
+    <form class="sheet" id="form">
+      <h2>Checkout</h2>
+      <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Mobile number<input name="phone" type="tel" required maxlength="20" autocomplete="tel"
+          pattern="^(09|\+?639)[\d\s\-]{8,12}$"
+          title="Enter a valid Philippine mobile number (e.g. 09XX XXX XXXX or +63 9XX XXX XXXX)"
+          placeholder="09XX XXX XXXX"></label>
+      <label id="addrBox">Delivery address<textarea name="address" rows="2" required minlength="5" maxlength="300" autocomplete="street-address"></textarea></label>
+      <fieldset>
+        <legend>Payment</legend>
+        <label class="opt"><input type="radio" name="pay" value="GCash" checked> GCash</label>
+        <label class="opt"><input type="radio" name="pay" value="MariBank"> MariBank</label>
+        <label class="opt" id="codOpt"><input type="radio" name="pay" value="Cash on Delivery" id="codRadio"> <span>Pay
+            upon delivery</span></label>
+      </fieldset>
+      <p class="note" id="payNote"></p>
+      <!-- Payment QR code: shown for GCash and MariBank only -->
+      <figure class="qr" id="qrBox" hidden>
+        <img id="qrImg" alt="" decoding="async" hidden>
+        <div class="qr-ph" id="qrPh">QR code placeholder<small id="qrFile"></small></div>
+        <p class="qr-note">Note: Please pay the exact amount. We do not accept overpayments.
+          Any such orders will be cancelled immediately.</p>
+        <figcaption id="qrCap"></figcaption>
+      </figure>
+      <label id="refBox">Reference number<input name="ref" maxlength="60" autocomplete="off" placeholder="Enter after you send payment"></label>
+      <p class="grand"><span>Total</span><b id="mTotal"></b></p>
+      <div class="row">
+        <button type="button" class="ghost" id="cancel">Back</button>
+        <button type="submit" class="main">Place order</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- RECEIPT -->
+  <div class="modal" id="receipt" role="dialog" aria-modal="true" aria-label="Order receipt" hidden>
+    <div class="sheet" id="rcpt"></div>
+  </div>
+
+  <script defer src="config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
+    integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug"
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="script.js"></script>
+</body>
+
+</html>

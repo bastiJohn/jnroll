@@ -1,0 +1,52 @@
+# Local secrets & environment configuration
+.env
+.env.*
+!.env.example
+config.js
+
+# Private keys & certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.cert
+
+# Supabase local & temp files
+.supabase/
+supabase/.temp/
+
+# Hosting & build artifacts
+.netlify/
+.vercel/
+dist/
+build/
+.cache/
+node_modules/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
+
+# Archives
+*.zip
+*.tar.gz
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor / IDE settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.sublime-project
+*.sublime-workspace
