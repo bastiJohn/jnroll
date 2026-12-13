@@ -1,28 +1,5 @@
 # Netlify configuration for Juice n' Roll
-# Security and cache headers are defined in _headers (applies to both Git and Drag-and-Drop deploys).
-# When deploying from Git (where config.js is gitignored), set SUPABASE_URL and SUPABASE_ANON_KEY
-# in Netlify Site configuration > Environment variables to auto-generate config.js during build.
+# Security and cache headers are defined in _headers.
 
 [build]
   publish = "."
-  command = """
-node -e '
-const fs = require("fs");
-if (fs.existsSync("config.js")) {
-  console.log("Using existing config.js");
-  process.exit(0);
-}
-const url = process.env.SUPABASE_URL;
-const key = process.env.SUPABASE_ANON_KEY;
-if (!url || !key) {
-  console.warn("Warning: SUPABASE_URL / SUPABASE_ANON_KEY not set; skipping config.js generation.");
-  process.exit(0);
-}
-const content =
-  "window.JNR_CONFIG = Object.freeze(" +
-  JSON.stringify({ SUPABASE_URL: url, SUPABASE_ANON_KEY: key }, null, 2) +
-  ");\n";
-fs.writeFileSync("config.js", content, "utf8");
-console.log("Generated config.js from environment variables.");
-'
-"""
